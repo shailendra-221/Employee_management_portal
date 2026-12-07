@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Managed by Puppet. Nightly MySQL dump, keeps the last 7 files.
+set -euo pipefail
+DIR="<%= @backup_dir %>"
+mysqldump --single-transaction <%= @db_name %> | gzip > "$DIR/<%= @db_name %>-$(date +%F).sql.gz"
+ls -1t "$DIR"/<%= @db_name %>-*.sql.gz | tail -n +8 | xargs -r rm --

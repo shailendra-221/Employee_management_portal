@@ -1,0 +1,90 @@
+# Managed by Puppet. Generated from Hiera: profile::nagios_server::monitored_hosts
+
+define contact {
+    contact_name                    portal-admin
+    use                             generic-contact
+    alias                           Portal Administrator
+    email                           <%= @admin_email %>
+    host_notification_options       d,r
+    service_notification_options    c,r
+    host_notification_commands      portal_notify_host_email
+    service_notification_commands   portal_notify_service_email
+}
+
+define contactgroup {
+    contactgroup_name   portal-admins
+    alias               Portal Administrators
+    members             portal-admin
+}
+
+define command {
+    command_name    portal_nrpe
+    command_line    $USER1$/check_nrpe -H $HOSTADDRESS$ -t 20 -c $ARG1$
+}
+define command {
+    command_name    portal_health_http
+    command_line    $USER1$/check_http -I $HOSTADDRESS$ -p 80 -u /health/ -s ok -w 3 -c 6
+}
+define command {
+    command_name    portal_health_https
+    command_line    $USER1$/check_http -I $HOSTADDRESS$ -S -p 443 -u /health/ -s ok -w 3 -c 6
+}
+define command {
+    command_name    portal_notify_host_email
+    command_line    /usr/bin/printf "%b" "Nagios host alert\n\nType: $NOTIFICATIONTYPE$\nHost: $HOSTNAME$ ($HOSTADDRESS$)\nState: $HOSTSTATE$\nInfo: $HOSTOUTPUT$\nTime: $LONGDATETIME$\n" | /usr/bin/mail -s "** $NOTIFICATIONTYPE$ Host Alert: $HOSTNAME$ is $HOSTSTATE$ **" $CONTACTEMAIL$
+}
+define command {
+    command_name    portal_notify_service_email
+    command_line    /usr/bin/printf "%b" "Nagios service alert\n\nType: $NOTIFICATIONTYPE$\nService: $SERVICEDESC$\nHost: $HOSTALIAS$ ($HOSTADDRESS$)\nState: $SERVICESTATE$\nInfo: $SERVICEOUTPUT$\nTime: $LONGDATETIME$\n" | /usr/bin/mail -s "** $NOTIFICATIONTYPE$ Service Alert: $HOSTALIAS$/$SERVICEDESC$ is $SERVICESTATE$ **" $CONTACTEMAIL$
+}
+
+define service {
+    name                    portal-service
+    use                     generic-service
+    check_interval          2
+    retry_interval          1
+    max_check_attempts      3
+    notification_interval   30
+    notification_options    c,r
+    contact_groups          portal-admins
+    register                0
+}
+
+define hostgroup {
+    hostgroup_name  portal-servers
+    alias           Employee Portal Servers
+}
+<%
+  checks = [
+    ['PING',                    'check_ping!100.0,20%!500.0,60%'],
+    ['SSH',                     'check_ssh'],
+    ['Portal health (HTTP)',    'portal_health_http'],
+    ['Portal health (HTTPS)',   'portal_health_https'],
+    ['CPU load',                'portal_nrpe!check_load'],
+    ['Disk usage',              'portal_nrpe!check_disk_root'],
+    ['Memory',                  'portal_nrpe!check_mem'],
+    ['Apache process',          'portal_nrpe!check_apache_proc'],
+    ['MySQL process',           'portal_nrpe!check_mysql_proc'],
+    ['Puppet agent last run',   'portal_nrpe!check_puppet_age'],
+  ]
+-%>
+<% @monitored_hosts.each do |h| -%>
+
+define host {
+    use             generic-host
+    host_name       <%= h['name'] %>
+    alias           <%= h['name'] %>
+    address         <%= h['address'] %>
+    hostgroups      portal-servers
+    contact_groups  portal-admins
+    check_command   check-host-alive
+}
+<% checks.each do |desc, cmd| -%>
+define service {
+    use                     portal-service
+    host_name               <%= h['name'] %>
+    service_description     <%= desc %>
+    check_command           <%= cmd %>
+}
+<% end -%>
+<% end -%>

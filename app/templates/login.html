@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="login-wrap panel p-4">
+  <h1 class="h4 mb-3">Sign in</h1>
+  <form method="post">{% csrf_token %}
+    {% if form.errors %}<div class="alert alert-danger py-2">The username and password did not match. Check both and try again.</div>{% endif %}
+    <div class="mb-3"><label class="form-label" for="id_username">Username</label>
+      <input class="form-control" type="text" name="username" id="id_username" autofocus required></div>
+    <div class="mb-3"><label class="form-label" for="id_password">Password</label>
+      <input class="form-control" type="password" name="password" id="id_password" required></div>
+    <button class="btn btn-accent w-100">Sign in</button>
+  </form>
+</div>
+{% endblock %}

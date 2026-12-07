@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="panel p-3"><div class="stat-number">{{ total_employees }}</div>Employees</div></div>
+  <div class="col-6 col-md-3"><div class="panel p-3"><div class="stat-number">{{ active_employees }}</div>Active employees</div></div>
+  <div class="col-6 col-md-3"><div class="panel p-3"><div class="stat-number">{{ total_departments }}</div>Departments</div></div>
+  <div class="col-6 col-md-3"><div class="panel p-3"><div class="stat-number">{{ att_present|add:att_late }}</div>In today ({{ att_late }} late)</div></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-5"><div class="panel p-3">
+    <h2 class="h6">Today’s attendance</h2>
+    <p class="mb-1">Present: <strong>{{ att_present }}</strong></p>
+    <p class="mb-1">Late: <strong>{{ att_late }}</strong></p>
+    <p class="mb-1">Absent: <strong>{{ att_absent }}</strong></p>
+    <p class="mb-3">On leave: <strong>{{ att_leave }}</strong></p>
+    <h2 class="h6">Headcount by department</h2>
+    <table class="table table-sm mb-0"><tbody>
+      {% for d in headcount %}<tr><td>{{ d.name }}</td><td class="text-end">{{ d.n }}</td></tr>
+      {% empty %}<tr><td class="text-muted">No departments yet. <a href="{% url 'department_add' %}">Add one</a>.</td></tr>{% endfor %}
+    </tbody></table>
+  </div></div>
+  <div class="col-md-7"><div class="panel p-3">
+    <h2 class="h6">Latest attendance records</h2>
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Date</th><th>Employee</th><th>Status</th></tr></thead>
+      <tbody>{% for a in latest %}<tr><td>{{ a.date }}</td><td>{{ a.employee.full_name }}</td><td>{{ a.get_status_display }}</td></tr>
+      {% empty %}<tr><td colspan="3" class="text-muted">No attendance recorded yet.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div></div>
+</div>
+{% endblock %}

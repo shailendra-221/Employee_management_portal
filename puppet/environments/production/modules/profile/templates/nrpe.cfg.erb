@@ -1,0 +1,12 @@
+# Managed by Puppet. Do not edit by hand.
+log_facility=daemon
+pid_file=/run/nagios/nrpe.pid
+server_port=5666
+nrpe_user=nagios
+nrpe_group=nagios
+allowed_hosts=127.0.0.1,<%= @nagios_ip %>
+dont_blame_nrpe=0
+allow_bash_command_substitution=0
+command_timeout=60
+connection_timeout=300
+include=/etc/nagios/nrpe_commands.cfg

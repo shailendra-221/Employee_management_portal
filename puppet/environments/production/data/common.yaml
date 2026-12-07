@@ -1,0 +1,29 @@
+---
+# ---- EDIT THESE BEFORE THE FIRST RUN ----
+network::nagios_ip: "10.0.1.10"      # private IP of mgmt-server
+network::app_ip: "10.0.1.20"         # private IP of app-server
+network::admin_ip: "any"             # your public IP (e.g. "203.0.113.5") or "any"
+
+profile::app::app_repo: "https://github.com/YOUR-GITHUB-USERNAME/employee-portal-devops.git"
+profile::app::app_branch: "main"
+profile::app::allowed_hosts: "app-server,10.0.1.20,YOUR-PUBLIC-IP-OR-DNS"
+profile::app::admin_user: "admin"
+profile::app::admin_email: "admin@example.com"
+profile::app::load_demo_data: true
+
+profile::database::db_name: "employee_db"
+profile::database::db_user: "employee_user"
+
+profile::web::enable_https: true
+profile::web::server_name: "app-server"
+
+profile::base::disable_ssh_password: true
+
+profile::nagios_server::admin_email: "you@example.com"
+profile::nagios_server::web_user: "nagiosadmin"
+profile::nagios_server::smtp_host: ""      # e.g. smtp.gmail.com  (empty = skip mail relay setup)
+profile::nagios_server::smtp_port: 587
+profile::nagios_server::smtp_user: ""
+profile::nagios_server::monitored_hosts:
+  - name: "app-server"
+    address: "10.0.1.20"

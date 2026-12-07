@@ -1,0 +1,10 @@
+---
+version: 5
+defaults:
+  datadir: data
+  data_hash: yaml_data
+hierarchy:
+  - name: "Secrets (only on the master, never in Git)"
+    path: "secrets.yaml"
+  - name: "Common settings"
+    path: "common.yaml"

@@ -1,0 +1,7 @@
+puppet/environments/production/data/secrets.yaml
+*.pyc
+__pycache__/
+.venv/
+db.sqlite3
+app/staticfiles/
+.env
