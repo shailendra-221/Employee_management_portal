@@ -4,7 +4,7 @@ network::nagios_ip: "10.0.1.10"      # private IP of mgmt-server
 network::app_ip: "10.0.1.20"         # private IP of app-server
 network::admin_ip: "any"             # your public IP (e.g. "203.0.113.5") or "any"
 
-profile::app::app_repo: "https://github.com/YOUR-GITHUB-USERNAME/employee-portal-devops.git"
+profile::app::app_repo: "https://github.com/shailendra-221/Employee_management_portal.git"
 profile::app::app_branch: "main"
 profile::app::allowed_hosts: "app-server,10.0.1.20,YOUR-PUBLIC-IP-OR-DNS"
 profile::app::admin_user: "admin"

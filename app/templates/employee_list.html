@@ -3,7 +3,7 @@
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <h1 class="h3 mb-0">Employees</h1>
-  <a class="btn btn-accent" href="{% url 'employee_add' %}">Add employee</a>
+  <a class="btn btn-accent page-actions" href="{% url 'employee_add' %}">Add employee</a>
 </div>
 <form class="d-flex gap-2 mb-3" method="get">
   <input class="form-control" name="q" value="{{ q }}" placeholder="Search by name, code or email" aria-label="Search employees">

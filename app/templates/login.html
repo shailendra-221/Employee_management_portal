@@ -2,6 +2,7 @@
 {% block title %}Sign in{% endblock %}
 {% block content %}
 <div class="login-wrap panel p-4">
+  <div class="brand-mark mx-auto mb-3" aria-hidden="true">EP</div>
   <h1 class="h4 mb-3">Sign in</h1>
   <form method="post">{% csrf_token %}
     {% if form.errors %}<div class="alert alert-danger py-2">The username and password did not match. Check both and try again.</div>{% endif %}

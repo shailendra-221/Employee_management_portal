@@ -2,7 +2,7 @@
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 <h1 class="h3 mb-3">{{ title }}</h1>
-<form method="post" class="panel p-4" style="max-width:640px">{% csrf_token %}
+<form method="post" class="panel p-4" style="max-width:640px" novalidate>{% csrf_token %}
   {% if form.non_field_errors %}<div class="alert alert-danger py-2">{{ form.non_field_errors }}</div>{% endif %}
   {% for field in form %}
   <div class="mb-3">

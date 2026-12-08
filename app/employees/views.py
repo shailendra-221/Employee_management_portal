@@ -65,6 +65,11 @@ class FormPage(LoginRequiredMixin):
 class DeletePage(LoginRequiredMixin, DeleteView):
     template_name = "confirm_delete.html"
 
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["cancel_url"] = self.success_url
+        return ctx
+
     def form_valid(self, form):
         messages.success(self.request, "Deleted.")
         return super().form_valid(form)
